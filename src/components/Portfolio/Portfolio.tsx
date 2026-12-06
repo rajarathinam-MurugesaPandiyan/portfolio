@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { RefreshCw, Search, Trophy } from "lucide-react";
 import { SectionHeader } from "../SectionHeader/SectionHeader";
 import { Button } from "../Button/Button";
 import { CinderUISpotlight } from "./CinderUISpotlight";
+import { CalloraSpotlight } from "./CalloraSpotlight";
 import { TectriadSpotlight } from "./TectriadSpotlight";
+import { DeveloperDojo } from "./DeveloperDojo";
 import { FeaturedCarousel } from "./FeaturedCarousel";
 import { Testimonials } from "../Testimonials/Testimonials";
 import { Player } from "@lottiefiles/react-lottie-player";
@@ -16,8 +19,78 @@ import {
 } from "../../constants";
 import "./Portfolio.css";
 
+const DIRECTORY_FILTERS = [
+  "All",
+  "Open Source",
+  "Go",
+  "React & UI",
+  "Flutter",
+] as const;
+
+type DirectoryFilter = (typeof DIRECTORY_FILTERS)[number];
+
 export const Portfolio = () => {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [directoryQuery, setDirectoryQuery] = useState("");
+  const [directoryFilter, setDirectoryFilter] = useState<DirectoryFilter>("All");
+
+  const indexedProjects = useMemo(
+    () =>
+      FEATURED_SLIDES.map((project, slideIndex) => ({
+        project,
+        slideIndex,
+      })),
+    [],
+  );
+
+  const filteredDirectory = useMemo(() => {
+    const query = directoryQuery.trim().toLowerCase();
+
+    return indexedProjects.filter(({ project }) => {
+      const tagsLower = project.tags.map((t) => t.toLowerCase());
+      const matchesFilter =
+        directoryFilter === "All" ||
+        (directoryFilter === "Open Source" &&
+          tagsLower.some((t) => t.includes("open source"))) ||
+        (directoryFilter === "Go" && tagsLower.some((t) => t === "go")) ||
+        (directoryFilter === "React & UI" &&
+          tagsLower.some(
+            (t) =>
+              t.includes("react") ||
+              t.includes("design system") ||
+              t.includes("ui/ux"),
+          )) ||
+        (directoryFilter === "Flutter" &&
+          tagsLower.some((t) => t.includes("flutter")));
+
+      if (!matchesFilter) return false;
+      if (!query) return true;
+
+      return (
+        project.title.toLowerCase().includes(query) ||
+        project.subtitle.toLowerCase().includes(query) ||
+        project.description.toLowerCase().includes(query) ||
+        tagsLower.some((t) => t.includes(query))
+      );
+    });
+  }, [directoryFilter, directoryQuery, indexedProjects]);
+
+  const handleRandomPick = () => {
+    const pool =
+      filteredDirectory.length > 0 ? filteredDirectory : indexedProjects;
+    const candidates =
+      pool.length > 1
+        ? pool.filter((item) => item.slideIndex !== activeSlideIndex)
+        : pool;
+    const picked =
+      candidates[Math.floor(Math.random() * candidates.length)] || pool[0];
+    setActiveSlideIndex(picked.slideIndex);
+  };
+
+  const handleResetDirectory = () => {
+    setDirectoryQuery("");
+    setDirectoryFilter("All");
+  };
 
   return (
     <section className="portfolio-section" id="project">
@@ -38,6 +111,9 @@ export const Portfolio = () => {
         {/* Founded Open-Source Spotlight: Cinder UI */}
         <CinderUISpotlight />
 
+        {/* Open-Source API Studio & CLI Spotlight: Callora */}
+        <CalloraSpotlight />
+
         {/* Co-Founded Venture Spotlight: Tectriad */}
         <TectriadSpotlight />
 
@@ -48,75 +124,161 @@ export const Portfolio = () => {
           onSlideChange={setActiveSlideIndex}
         />
 
-        {/* Scannable Engineering Project Index */}
+        {/* Curated Developer Directory Index */}
         <div className="project-index-header">
-          <h3 className="project-index-title">All Engineering &amp; Open-Source Builds</h3>
+          <h3 className="project-index-title">
+            Curated Engineering &amp; Open-Source Directory
+          </h3>
           <p className="project-index-subtitle">
-            Jump directly to any project slide or inspect live deployments and repositories
+            Search by stack, filter by category, or trigger a random build to
+            preview in the spotlight
           </p>
         </div>
-        <div className="project-index-grid">
-          {FEATURED_SLIDES.map((project, idx) => {
-            const isSelected = idx === activeSlideIndex;
-            const statusClass =
-              project.status === "Live" ? "status-live" : "status-in-progress";
 
-            return (
-              <article
-                key={project.id}
-                className={`project-index-card ${isSelected ? "selected" : ""}`}
-              >
-                <div className="project-index-top">
-                  <span className={`project-status-pill ${statusClass}`}>
-                    <span className="status-dot" aria-hidden="true"></span>
-                    <span>{project.statusBadge}</span>
-                  </span>
-                  {project.role && (
-                    <span className="project-role-tag">{project.role}</span>
-                  )}
-                </div>
-                <h4 className="project-index-card-title">{project.title}</h4>
-                <p className="project-index-card-desc">{project.description}</p>
-                <div className="project-index-tags">
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <span key={tag} className="project-index-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <div className="project-index-actions">
+        <div className="directory-toolbar">
+          <div className="directory-search-row">
+            <div className="directory-search-wrap">
+              <Search
+                size={16}
+                aria-hidden="true"
+                className="directory-search-icon"
+              />
+              <input
+                type="text"
+                value={directoryQuery}
+                onChange={(e) => setDirectoryQuery(e.target.value)}
+                placeholder="Search builds, languages, or tools..."
+                aria-label="Search curated engineering builds"
+                className="directory-search-input"
+              />
+            </div>
+            <button
+              type="button"
+              className="directory-random-btn"
+              onClick={handleRandomPick}
+            >
+              <RefreshCw size={15} aria-hidden="true" />
+              <span>Random Pick</span>
+            </button>
+          </div>
+
+          <div className="directory-filters-row">
+            <div
+              className="directory-filter-pills"
+              role="group"
+              aria-label="Directory category filters"
+            >
+              {DIRECTORY_FILTERS.map((filter) => {
+                const isSelected = directoryFilter === filter;
+                return (
                   <button
+                    key={filter}
                     type="button"
-                    className="project-index-focus-btn"
-                    onClick={() => setActiveSlideIndex(idx)}
+                    aria-pressed={isSelected}
+                    className={`directory-filter-btn ${isSelected ? "active" : ""}`}
+                    onClick={() => setDirectoryFilter(filter)}
                   >
-                    {isSelected ? "Active in Spotlight" : "Preview in Carousel"}
+                    {filter}
                   </button>
-                  <div className="project-index-links">
-                    {project.liveUrl && (
+                );
+              })}
+            </div>
+            <span className="directory-count-tag">
+              Showing {filteredDirectory.length} of {FEATURED_SLIDES.length}
+            </span>
+          </div>
+        </div>
+
+        {filteredDirectory.length === 0 ? (
+          <div className="directory-empty-card">
+            <p className="directory-empty-text">
+              No builds match &ldquo;{directoryQuery}&rdquo; under{" "}
+              {directoryFilter}.
+            </p>
+            <Button
+              type="button"
+              variant="primary"
+              onClick={handleResetDirectory}
+            >
+              Reset Filters
+            </Button>
+          </div>
+        ) : (
+          <div className="project-index-grid">
+            {filteredDirectory.map(({ project, slideIndex }) => {
+              const isSelected = slideIndex === activeSlideIndex;
+              const statusClass =
+                project.status === "Live" ? "status-live" : "status-in-progress";
+
+              return (
+                <article
+                  key={project.id}
+                  className={`project-index-card ${isSelected ? "selected" : ""}`}
+                >
+                  <div className="project-index-top">
+                    <div className="project-index-meta-left">
+                      <span className="directory-index-num">
+                        #{String(slideIndex + 1).padStart(2, "0")}
+                      </span>
+                      <span className={`project-status-pill ${statusClass}`}>
+                        <span className="status-dot" aria-hidden="true"></span>
+                        <span>{project.statusBadge}</span>
+                      </span>
+                    </div>
+                    {project.role && (
+                      <span className="project-role-tag">{project.role}</span>
+                    )}
+                  </div>
+                  <h4 className="project-index-card-title">{project.title}</h4>
+                  <p className="project-index-card-desc">
+                    {project.description}
+                  </p>
+                  <div className="project-index-tags">
+                    {project.tags.slice(0, 4).map((tag) => (
+                      <span key={tag} className="project-index-tag">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="project-index-actions">
+                    <button
+                      type="button"
+                      className={`project-index-focus-btn ${isSelected ? "active" : ""}`}
+                      onClick={() => setActiveSlideIndex(slideIndex)}
+                    >
+                      {isSelected
+                        ? "Active in Spotlight"
+                        : "Preview in Carousel"}
+                    </button>
+                    <div className="project-index-links">
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="project-index-ext-link"
+                        >
+                          {project.liveLabel || "Live"}
+                        </a>
+                      )}
                       <a
-                        href={project.liveUrl}
+                        href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="project-index-ext-link"
                       >
-                        Live
+                        GitHub
                       </a>
-                    )}
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-index-ext-link"
-                    >
-                      GitHub
-                    </a>
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Bored.com-inspired Interactive Design Dojo */}
+        <DeveloperDojo />
 
         {/* Colleague Testimonials */}
         <Testimonials />
@@ -124,23 +286,7 @@ export const Portfolio = () => {
         {/* Honors & Awards Section */}
         <div className="awards-header-container">
           <div className="awards-badge">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-              <path d="M4 22h16" />
-              <path d="M10 14.66V17c0 .55-.45 1-1 1H7v4h10v-4h-2c-.55 0-1-.45-1-1v-2.34" />
-              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-            </svg>
+            <Trophy size={15} aria-hidden="true" />
             <span>{AWARDS_HEADER.badge}</span>
           </div>
           <h3 className="awards-title">{AWARDS_HEADER.title}</h3>

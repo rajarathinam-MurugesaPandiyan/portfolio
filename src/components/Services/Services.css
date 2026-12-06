@@ -1,11 +1,10 @@
 .services-section {
   background-color: var(--bg-dark);
   padding: clamp(56px, 6vw, 96px) 0;
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  border-top: 2px solid var(--border-ink);
+  border-bottom: 2px solid var(--border-ink);
   position: relative;
   overflow: hidden;
-  transition: background-color 0.25s ease;
 }
 
 .services-header-wrapper {

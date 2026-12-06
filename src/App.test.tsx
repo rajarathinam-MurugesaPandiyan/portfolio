@@ -44,4 +44,10 @@ describe("App Root Component", () => {
       screen.getByRole("button", { name: /get in touch/i }),
     ).toBeInTheDocument();
   });
+
+  it("normalizes legacy /portfolio path to root / landing URL", () => {
+    window.history.replaceState(null, "", "/portfolio");
+    render(<App />);
+    expect(window.location.pathname).toBe("/");
+  });
 });
