@@ -21,12 +21,9 @@ describe("Hero Component", () => {
     });
   });
 
-  it("renders profile image with accessible alt text", () => {
+  it("omits personal portrait image for clean typographic layout", () => {
     render(<Hero />);
-    const image = screen.getByRole("img", {
-      name: new RegExp(PERSONAL_INFO.name, "i"),
-    });
-    expect(image).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("renders action buttons and handles View Projects click", async () => {
@@ -77,6 +74,21 @@ describe("Hero Component", () => {
     render(<Hero />);
     expect(screen.getByText(HERO_DATA.coFounderChipText)).toBeInTheDocument();
     expect(screen.getByText(HERO_DATA.founderChipText)).toBeInTheDocument();
+  });
+
+  it("rotates Dev Watcher quips when poked and renders mood shortcuts", async () => {
+    const user = userEvent.setup();
+    render(<Hero />);
+
+    const watcherBtn = screen.getByRole("button", {
+      name: /poke the dev watcher/i,
+    });
+    expect(screen.getByText(/scanning clean builds/i)).toBeInTheDocument();
+    await user.click(watcherBtn);
+    expect(screen.getByText(/callora detect/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /play hex dojo/i }),
+    ).toBeInTheDocument();
   });
 
   it("renders experience rating and years of experience", () => {

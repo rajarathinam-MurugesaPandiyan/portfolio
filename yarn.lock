@@ -347,6 +347,11 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@kurkle/color@^0.6.6":
+  version "0.6.6"
+  resolved "https://registry.yarnpkg.com/@kurkle/color/-/color-0.6.6.tgz#34e3a0871371987dc00196e8fe883b0e37681faa"
+  integrity sha512-Bd1NjGyoe27ExXRIBu13YymFP6k/wFxpUkX97Z3RlofLFV43nECB2G8vETZzcZzz2Ct2oRzwYElX65lxyi5UNg==
+
 "@lottiefiles/react-lottie-player@^3.6.0":
   version "3.6.0"
   resolved "https://registry.npmjs.org/@lottiefiles/react-lottie-player/-/react-lottie-player-3.6.0.tgz"
@@ -452,6 +457,27 @@
   version "1.0.0-rc.7"
   resolved "https://registry.npmjs.org/@rolldown/pluginutils/-/pluginutils-1.0.0-rc.7.tgz"
   integrity sha512-qujRfC8sFVInYSPPMLQByRh7zhwkGFS4+tyMQ83srV1qrxL4g8E2tyxVVyxd0+8QeBM1mIk9KbWxkegRr76XzA==
+
+"@tec-triad/cinder-ui@^0.2.0":
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/@tec-triad/cinder-ui/-/cinder-ui-0.2.0.tgz#3e9b76326fc4b549238788db5f92f71fe4d88af6"
+  integrity sha512-482GHAJMMPaxmrQiriNfdl0Q7RrZzHGvp72CCifaqT9/BzntGsT/WOwVqERsggJHGKxbgoCrDDc9PzdZhd0RYg==
+  dependencies:
+    "@tec-triad/iconforge-core" "^0.2.0"
+    "@tec-triad/iconforge-react" "^0.2.0"
+    chart.js "^4.6.1"
+
+"@tec-triad/iconforge-core@^0.2.0":
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/@tec-triad/iconforge-core/-/iconforge-core-0.2.0.tgz#0ffcac36dacebf0d827c3c24547f569d92b45ad8"
+  integrity sha512-+SqyjXxrO9Ugu4WNZEZ+3dxvonllrqaRk9VujZh3K36Pjjo0phJRufhmhg8sdeOrig7ya7u+PvbqUwUScYcoyw==
+
+"@tec-triad/iconforge-react@^0.2.0":
+  version "0.2.0"
+  resolved "https://registry.yarnpkg.com/@tec-triad/iconforge-react/-/iconforge-react-0.2.0.tgz#3ce6e88b58a685dee37b0503ef6a8dae58ed77a6"
+  integrity sha512-i71LXcy2JwJJuvfxkyXr+fNqD50cKlsw2LMNqgm0yJIk6EQYEoIxr2XV4Gb/4ptMHoYLOXK1HXtK6pai0L35Xg==
+  dependencies:
+    "@tec-triad/iconforge-core" "^0.2.0"
 
 "@testing-library/dom@^10.4.1":
   version "10.4.1"
@@ -822,6 +848,13 @@ chalk@^4.0.0:
   dependencies:
     ansi-styles "^4.1.0"
     supports-color "^7.1.0"
+
+chart.js@^4.6.1:
+  version "4.6.2"
+  resolved "https://registry.yarnpkg.com/chart.js/-/chart.js-4.6.2.tgz#f18912826f0b49ca558a5999eedcf0a49640aefe"
+  integrity sha512-xachB+pPHjp0syJi7llUBA1w3kMYl6NF3o7eVrvjnWCT+IB2zMaF2pX5UYDiwbbfsioFEIRnAjreNOMsGj5TIA==
+  dependencies:
+    "@kurkle/color" "^0.6.6"
 
 color-convert@^2.0.1:
   version "2.0.1"
@@ -1402,6 +1435,11 @@ lru-cache@^5.1.1:
   dependencies:
     yallist "^3.0.2"
 
+lucide-react@^1.88.0:
+  version "1.88.0"
+  resolved "https://registry.yarnpkg.com/lucide-react/-/lucide-react-1.88.0.tgz#a218e0524bacd85599a9d8f89fe44d43d9078b12"
+  integrity sha512-kXYtoW6WrOopqyMdqOogyUb1LgTQp2RkXtvq3OyQz2owX895fkxaVwQO/eS63ToBCqrUa/BXyd4XM47dzLVs5Q==
+
 lz-string@^1.5.0:
   version "1.5.0"
   resolved "https://registry.npmjs.org/lz-string/-/lz-string-1.5.0.tgz"
@@ -1566,6 +1604,11 @@ react-dom@^19.2.4:
   integrity sha512-AXJdLo8kgMbimY95O2aKQqsz2iWi9jMgKJhRBAxECE4IFxfcazB2LmzloIoibJI3C12IlY20+KFaLv+71bUJeQ==
   dependencies:
     scheduler "^0.27.0"
+
+react-icons@^5.7.0:
+  version "5.7.0"
+  resolved "https://registry.yarnpkg.com/react-icons/-/react-icons-5.7.0.tgz#8969db00968ffdfc57fdc2ec9dd1ed88e35b3de9"
+  integrity sha512-LBLy340Rzqy6+/yVhZKT3B/QpP1BZaesGqasf09HPOBzRarcDIFH0WwXlXQfE7q7ipxK4MSiC5DIBWURCny6fw==
 
 react-is@^17.0.1:
   version "17.0.2"

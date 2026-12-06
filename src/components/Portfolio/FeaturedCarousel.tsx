@@ -1,4 +1,11 @@
 import { useState, useEffect, useRef } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Pause,
+  Play,
+} from "lucide-react";
 import { FEATURED_SLIDES, CAROUSEL_CONSTANTS } from "../../constants";
 
 interface FeaturedCarouselProps {
@@ -162,19 +169,7 @@ export const FeaturedCarousel = ({
             onClick={() => setSlide(activeIndex - 1, true)}
             aria-label="Previous slide"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
+            <ChevronLeft size={18} aria-hidden="true" />
           </button>
           <button
             type="button"
@@ -185,26 +180,9 @@ export const FeaturedCarousel = ({
             }
           >
             {isPaused ? (
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <polygon points="6 4 20 12 6 20 6 4" />
-              </svg>
+              <Play size={16} aria-hidden="true" />
             ) : (
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <rect x="6" y="4" width="4" height="16" rx="1" />
-                <rect x="14" y="4" width="4" height="16" rx="1" />
-              </svg>
+              <Pause size={16} aria-hidden="true" />
             )}
           </button>
           <button
@@ -213,19 +191,7 @@ export const FeaturedCarousel = ({
             onClick={() => setSlide(activeIndex + 1, true)}
             aria-label="Next slide"
           >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
+            <ChevronRight size={18} aria-hidden="true" />
           </button>
         </div>
 
@@ -311,21 +277,7 @@ export const FeaturedCarousel = ({
               title={CAROUSEL_CONSTANTS.viewGithubTitle}
               aria-label={CAROUSEL_CONSTANTS.viewGithubTitle}
             >
-              <svg
-                width="15"
-                height="15"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
+              <ExternalLink size={15} aria-hidden="true" />
             </a>
           </h3>
           <p className="featured-desc">{activeSlide.description}</p>
@@ -339,7 +291,9 @@ export const FeaturedCarousel = ({
                   rel="noopener noreferrer"
                   className="featured-slide-link primary"
                 >
-                  <span>{CAROUSEL_CONSTANTS.viewLiveTitle}</span>
+                  <span>
+                    {activeSlide.liveLabel || CAROUSEL_CONSTANTS.viewLiveTitle}
+                  </span>
                 </a>
               )}
               {activeSlide.npmUrl && (

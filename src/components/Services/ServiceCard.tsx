@@ -16,7 +16,6 @@ export const ServiceCard = ({
       <div className="service-card-inner">
         <h3 className="service-title">{title}</h3>
 
-        {/* Mock wireframe lines representing the design asset in Figma */}
         <div className="service-illustration">
           <div className="mock-window">
             <div className="mock-header" aria-hidden="true">

@@ -96,7 +96,7 @@ describe("FeaturedCarousel Component", () => {
     );
   });
 
-  it("renders 'Live' status badge for Cinder UI and 'In Progress' when switching to Xpense Cloud Mobile", async () => {
+  it("renders Android Live / iOS Coming Soon status and Play Store link for Xpense Cloud Mobile, and In Progress for Campus Desk and Streako", async () => {
     const user = userEvent.setup();
     render(<FeaturedCarousel categories={PROJECT_CATEGORIES} />);
 
@@ -109,7 +109,23 @@ describe("FeaturedCarousel Component", () => {
     const slide2Dot = screen.getByTitle("Slide 2");
     await user.click(slide2Dot);
 
-    expect(cardStatus).toHaveTextContent(FEATURED_SLIDES[1].statusBadge);
+    expect(cardStatus).toHaveTextContent("Android Live • iOS Coming Soon");
+    expect(cardStatus).toHaveClass("status-live");
+    expect(
+      screen.getByRole("link", { name: /google play \(android\)/i }),
+    ).toHaveAttribute(
+      "href",
+      "https://play.google.com/store/apps/details?id=com.ethicsofcoding.xpensecloud",
+    );
+
+    const slide5Dot = screen.getByTitle("Slide 5");
+    await user.click(slide5Dot);
+    expect(cardStatus).toHaveTextContent("In Progress");
+    expect(cardStatus).toHaveClass("status-in-progress");
+
+    const slide7Dot = screen.getByTitle("Slide 7");
+    await user.click(slide7Dot);
+    expect(cardStatus).toHaveTextContent("In Progress");
     expect(cardStatus).toHaveClass("status-in-progress");
   });
 
@@ -130,8 +146,9 @@ describe("FeaturedCarousel Component", () => {
     ).toBeInTheDocument();
   });
 
-  it("includes Cinder UI, Xpense Cloud mobile & backend, and Campus Desk in slides", () => {
+  it("includes Cinder UI, Callora, Xpense Cloud mobile & backend, Campus Desk, and Streako in slides", () => {
     const cinderUi = FEATURED_SLIDES.find((s) => s.title === "Cinder UI");
+    const callora = FEATURED_SLIDES.find((s) => s.title === "Callora");
     const mobileApp = FEATURED_SLIDES.find((s) =>
       s.title.toLowerCase().includes("mobile"),
     );
@@ -141,14 +158,23 @@ describe("FeaturedCarousel Component", () => {
     const campusDesk = FEATURED_SLIDES.find((s) =>
       s.title.toLowerCase().includes("campus desk"),
     );
+    const streako = FEATURED_SLIDES.find((s) => s.title === "Streako");
 
     expect(cinderUi).toBeDefined();
     expect(cinderUi?.liveUrl).toBe("https://cinderui.tectriad.in/");
     expect(cinderUi?.githubUrl).toBe("https://github.com/Tectriad/cinder");
     expect(cinderUi?.status).toBe("Live");
 
+    expect(callora).toBeDefined();
+    expect(callora?.liveUrl).toBe("https://callora.tectriad.in/");
+    expect(callora?.status).toBe("Live");
+
     expect(mobileApp).toBeDefined();
     expect(mobileApp?.tags).toContain("Flutter");
+    expect(mobileApp?.liveUrl).toBe(
+      "https://play.google.com/store/apps/details?id=com.ethicsofcoding.xpensecloud",
+    );
+    expect(mobileApp?.status).toBe("Live");
 
     expect(backendApp).toBeDefined();
     expect(backendApp?.tags).toContain("Go");
@@ -156,5 +182,9 @@ describe("FeaturedCarousel Component", () => {
     expect(campusDesk).toBeDefined();
     expect(campusDesk?.tags).toContain("Go");
     expect(campusDesk?.tags).toContain("Frontend");
+    expect(campusDesk?.status).toBe("In Progress");
+
+    expect(streako).toBeDefined();
+    expect(streako?.status).toBe("In Progress");
   });
 });

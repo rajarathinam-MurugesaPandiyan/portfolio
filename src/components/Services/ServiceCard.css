@@ -1,49 +1,42 @@
 .service-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 20px;
+  border: 2px solid var(--border-ink);
+  border-radius: 0;
   padding: 22px;
   transition:
-    border-color 0.25s ease,
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
-  box-shadow: var(--shadow-card);
+    transform 0.14s ease,
+    box-shadow 0.14s ease;
+  box-shadow: 5px 5px 0px var(--shadow-offset);
 }
 
 .service-card:hover {
-  border-color: var(--primary);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-elevated);
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px var(--shadow-offset);
 }
 
 .service-title {
   color: var(--text-dark);
   font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 16px;
 }
 
 .service-illustration {
   background-color: var(--bg-inset);
-  border-radius: 12px;
-  padding: 14px;
+  border-radius: 0;
+  padding: 12px;
   min-height: 170px;
   display: flex;
   align-items: stretch;
   justify-content: center;
-  border: 1px solid var(--border-color);
-  transition: border-color 0.25s ease;
-}
-
-.service-card:hover .service-illustration {
-  border-color: rgba(var(--primary-rgb), 0.35);
+  border: 2px solid var(--border-ink);
 }
 
 .mock-window {
   width: 100%;
   background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border: 2px solid var(--border-ink);
+  border-radius: 0;
   color: var(--text-dark);
   display: flex;
   flex-direction: column;
@@ -65,35 +58,41 @@
 }
 
 .service-deliverable-pill {
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
   padding: 4px 10px;
-  border-radius: 9999px;
-  background: rgba(var(--primary-rgb), 0.1);
-  color: var(--primary);
-  border: 1px solid rgba(var(--primary-rgb), 0.25);
+  border-radius: 0;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1.5px solid var(--border-ink);
 }
 
 .mock-header {
   display: flex;
   gap: 6px;
   padding: 10px 14px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 2px solid var(--border-ink);
+  background: var(--bg-inset);
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 0;
+  border: 1.5px solid #0A0A0A;
 }
+
 .dot-r {
-  background-color: #ff5f56;
+  background-color: var(--accent-pink);
 }
+
 .dot-y {
-  background-color: #ffbd2e;
+  background-color: var(--accent-yellow);
 }
+
 .dot-g {
-  background-color: #27c93f;
+  background-color: var(--accent-cyan);
 }
 
 @media (max-width: 600px) {
