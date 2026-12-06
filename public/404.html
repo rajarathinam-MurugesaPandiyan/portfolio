@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting…</title>
+    <script>
+      (function () {
+        var pathname = window.location.pathname;
+        if (pathname === "/portfolio" || pathname === "/portfolio/") {
+          pathname = "/";
+        } else if (pathname.indexOf("/portfolio/") === 0) {
+          pathname = pathname.slice("/portfolio".length);
+        }
+        var path = pathname + window.location.search;
+        try {
+          if (pathname !== "/") {
+            sessionStorage.setItem("portfolio_redirect_path", path);
+          }
+        } catch (e) {}
+        window.location.replace("/");
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -60,8 +60,10 @@ describe("Header Component", () => {
 
     render(<Header />);
     const projectLinks = screen.getAllByRole("link", { name: /^projects$/i });
+    expect(projectLinks[0]).toHaveAttribute("href", "/projects");
     await user.click(projectLinks[0]);
 
+    expect(window.location.pathname).toBe("/projects");
     expect(window.scrollTo).toHaveBeenCalled();
     document.body.removeChild(section);
   });
