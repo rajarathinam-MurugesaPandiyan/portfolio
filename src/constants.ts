@@ -13,7 +13,6 @@ import fibonalabsLogo from "./assets/fibonalabs.jpeg";
 import trophyAnim from "./assets/Trophy.json";
 import trophyAnimation from "./assets/trophywon.json";
 import resumePdf from "./assets/rajarathinam.pdf";
-import portfolioImg from "./assets/portfolio.png";
 import dartImg from "./assets/dart.jpeg";
 import goImg from "./assets/go.png";
 import jsImg from "./assets/javascript.png";
@@ -27,7 +26,6 @@ export const ASSETS = {
   trophyAnim,
   trophyAnimation,
   resumePdf,
-  portfolioImg,
   dartImg,
   goImg,
   jsImg,
@@ -41,7 +39,7 @@ export const PERSONAL_INFO = {
   name: "Rajarathinam",
   fullName: "Rajarathinam M",
   role: "Software Engineer",
-  experienceYears: "4.3",
+  experienceYears: "5",
   email: "rajamurugesan217@gmail.com",
   phone: "+91 8610068811",
   location: "Bengaluru / Chennai, India",
@@ -183,7 +181,7 @@ export const TECH_STACK_HEADER = {
 
 export const TECH_STACK_HIGHLIGHTS = [
   { label: "Core Languages", value: "Go • TypeScript • JavaScript • Dart" },
-  { label: "Production Scale", value: "4+ Years Full-Stack & Mobile" },
+  { label: "Production Scale", value: "5 Years Full-Stack & Mobile" },
   { label: "Architecture", value: "Microservices • REST • Event-Driven" },
 ];
 
@@ -492,7 +490,7 @@ export interface OpenSourceSpotlight {
 export const OPEN_SOURCE_SPOTLIGHT: OpenSourceSpotlight = {
   badge: "Founded Open-Source Project",
   roleBadge: "Founder & Lead Architect",
-  versionBadge: "v0.1.1 Live",
+  versionBadge: "v0.2.0 Live",
   licenseBadge: "MIT License",
   name: "Cinder UI",
   packageName: "@tec-triad/cinder-ui",
@@ -560,6 +558,13 @@ export const TECTRIAD_DATA: TectriadSpotlightData = {
   coFoundersNote: "Co-founded with Gowtham M & Gary A",
   products: [
     {
+      name: "Callora",
+      category: "Open-Source CLI & Studio",
+      description:
+        "Zero-dependency Go CLI & Postman-clean OpenAPI 3.0.3 API studio for Go, Spring Boot, Express, NestJS & FastAPI.",
+      url: "https://callora.tectriad.in/",
+    },
+    {
       name: "Cinder UI",
       category: "Open-Source UI",
       description:
@@ -575,18 +580,70 @@ export const TECTRIAD_DATA: TectriadSpotlightData = {
     },
     {
       name: "Xpense Cloud",
-      category: "FinTech Product",
+      category: "FinTech • Android Live",
       description:
-        "Fast personal expense tracking with visual analytics and cloud sync.",
+        "Personal expense tracking with visual analytics, cloud sync, Android Play Store app live & iOS coming soon.",
       url: "https://xpense-cloud.in/",
     },
     {
       name: "Streako",
-      category: "Productivity",
+      category: "Productivity • In Progress",
       description:
-        "Minimal daily habit-tracking app crafted for consistency and focus.",
+        "Minimal daily habit-tracking app currently in progress, crafted for consistency and focus.",
       url: "https://tectriad.in/",
     },
+  ],
+};
+
+export interface CalloraSpotlightData {
+  badge: string;
+  roleBadge: string;
+  statusBadge: string;
+  orgBadge: string;
+  name: string;
+  stackLabel: string;
+  tagline: string;
+  description: string;
+  installCommand: string;
+  liveUrl: string;
+  githubUrl: string;
+  highlights: { value: string; label: string }[];
+  frameworks: string[];
+  cliOutputLines: string[];
+}
+
+export const CALLORA_SPOTLIGHT: CalloraSpotlightData = {
+  badge: "Open-Source Product",
+  roleBadge: "Co-founder & Creator",
+  statusBadge: "Live • Open Source",
+  orgBadge: "Product of Tectriad",
+  name: "Callora",
+  stackLabel: "Go CLI · OpenAPI 3.0.3",
+  tagline: "API testing made simple — a new look beyond Swagger UI.",
+  description:
+    "Static AST and annotation scanner for Go, Spring Boot, Express, NestJS, and FastAPI with zero runtime dependencies. Generates docs/callora.json and docs/docs.go, then serves a Postman-clean studio with {{token}} auth, mock DTOs, Git Model Diff (Δ), --watch live reload, and one-click cURL.",
+  installCommand:
+    "brew tap Tectriad/callora https://github.com/Tectriad/callora && brew install --HEAD Tectriad/callora/callora",
+  liveUrl: "https://callora.tectriad.in/",
+  githubUrl: "https://github.com/Tectriad/callora",
+  highlights: [
+    { value: "5 Stacks", label: "Go · Spring · Node · Python" },
+    { value: "0 Deps", label: "Static AST & Decorator Scan" },
+    { value: "Δ Diff", label: "Git Model Diff & Live Watch" },
+  ],
+  frameworks: [
+    "Go (Gin / Echo / Fiber / Chi)",
+    "Spring Boot",
+    "Express & NestJS",
+    "FastAPI",
+    "cURL & Mock DTOs",
+  ],
+  cliOutputLines: [
+    "$ callora detect",
+    "✓ Detected framework: Gin (Go 1.24)",
+    "✓ Found 14 handlers across 3 route groups",
+    "✓ Resolved 9 DTO structs & Bearer auth middleware",
+    "→ Suggested output: docs/callora.json + docs/docs.go",
   ],
 };
 
@@ -603,6 +660,7 @@ export interface ProjectSlide {
   tags: string[];
   githubUrl: string;
   liveUrl?: string;
+  liveLabel?: string;
   npmUrl?: string;
 }
 
@@ -638,7 +696,7 @@ export const FEATURED_SLIDES: ProjectSlide[] = [
     description:
       "Founded and architected an enterprise-grade React component library featuring 50+ accessible primitives, zero-runtime Cinder Slate design tokens with dark/light duality, dual ESM/CJS builds, and the companion IconForge 1,000+ vector icon engine.",
     status: "Live",
-    statusBadge: "Live • v0.1.1 Open Source",
+    statusBadge: "Live • v0.2.0 Open Source",
     bgColor: "#09090B",
     textColor: "#3B82F6",
     tags: [
@@ -656,22 +714,25 @@ export const FEATURED_SLIDES: ProjectSlide[] = [
   {
     id: 2,
     title: "Xpense Cloud Mobile",
-    subtitle: "Xpense Cloud - Mobile App using Flutter",
+    subtitle: "Xpense Cloud - Mobile App (Android Live • iOS Coming Soon)",
     description:
-      "A cross-platform personal finance mobile application built with Flutter & Dart, actively undergoing a comprehensive architecture revamp. Engineered with high-efficiency expense tracking, offline SQLite caching, cloud synchronization, and responsive 60fps data visualization.",
-    status: "In Progress",
-    statusBadge: "Under Development • Revamp",
+      "A cross-platform personal finance mobile application built with Flutter & Dart. Now live on Android via Google Play Store with expense tracking, offline SQLite caching, cloud synchronization, and responsive 60fps visualization — iOS release coming soon.",
+    status: "Live",
+    statusBadge: "Android Live • iOS Coming Soon",
     bgColor: "#0F2942",
     textColor: "#38BDF8",
     tags: [
       "Flutter",
       "Dart",
+      "Android Live",
+      "iOS Coming Soon",
       "Mobile App",
-      "Revamp",
-      "State Management",
       "REST API",
     ],
     githubUrl: "https://github.com/rajarathinam-MurugesaPandiyan",
+    liveUrl:
+      "https://play.google.com/store/apps/details?id=com.ethicsofcoding.xpensecloud",
+    liveLabel: "Google Play (Android)",
   },
   {
     id: 3,
@@ -707,12 +768,43 @@ export const FEATURED_SLIDES: ProjectSlide[] = [
     subtitle: "Campus Desk - School ERP Management System",
     description:
       "A comprehensive school ERP management platform engineered with a high-performance Go backend and modern responsive frontend. Streamlines student administration, attendance, academic records, fee tracking, and institutional workflows.",
-    status: "Under Development",
-    statusBadge: "Under Development",
+    status: "In Progress",
+    statusBadge: "In Progress",
     bgColor: "#1A1E2E",
     textColor: "#818CF8",
     tags: ["Go", "Frontend", "React", "PostgreSQL", "REST API", "School ERP"],
     githubUrl: "https://github.com/rajarathinam-MurugesaPandiyan",
+  },
+  {
+    id: 6,
+    title: "Callora",
+    subtitle: "Callora - Clean API Studio & Polyglot OpenAPI CLI",
+    role: "Co-founder & Creator",
+    description:
+      "Zero-dependency Go CLI that statically scans Go, Spring Boot, Express, NestJS, and FastAPI routes to emit OpenAPI 3.0.3 specs and serve a fast API studio with {{token}} auth, mock DTOs, Git Model Diff (Δ), and cURL export.",
+    status: "Live",
+    statusBadge: "Live • Open Source CLI & Studio",
+    bgColor: "#18181B",
+    textColor: "#3B82F6",
+    tags: ["Open Source", "Go", "OpenAPI", "AST CLI", "API Studio"],
+    liveUrl: "https://callora.tectriad.in/",
+    githubUrl: "https://github.com/Tectriad/callora",
+  },
+  {
+    id: 7,
+    title: "Streako",
+    subtitle: "Streako - Daily Habit Tracking App",
+    role: "Co-founder • Tectriad",
+    description:
+      "A minimal daily habit-tracking application under Tectriad, currently in progress, crafted for building streaks, daily consistency, and focused routines.",
+    status: "In Progress",
+    statusBadge: "In Progress",
+    bgColor: "#1E1B4B",
+    textColor: "#A78BFA",
+    tags: ["Productivity", "Habit Tracker", "UI/UX", "In Progress"],
+    liveUrl: "https://tectriad.in/",
+    liveLabel: "Tectriad",
+    githubUrl: "https://github.com/Tectriad",
   },
 ];
 

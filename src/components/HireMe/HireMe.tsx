@@ -1,5 +1,6 @@
 import { Button } from "../Button/Button";
 import { HIRE_ME_STATS, HIRE_ME_DATA, PERSONAL_INFO } from "../../constants";
+import { getRoutePath } from "../../navigation";
 import "./HireMe.css";
 
 export const HireMe = () => {
@@ -23,6 +24,15 @@ export const HireMe = () => {
               onClick={() => {
                 const element = document.getElementById("contact");
                 if (element) {
+                  try {
+                    window.history.pushState(
+                      { sectionId: "contact" },
+                      "",
+                      getRoutePath("contact"),
+                    );
+                  } catch {
+                    // Ignore history errors in restricted environments
+                  }
                   element.scrollIntoView({ behavior: "smooth" });
                 } else {
                   window.location.href = `mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent(HIRE_ME_DATA.emailSubject)}`;

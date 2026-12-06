@@ -16,7 +16,8 @@ export const SectionHeader = ({
   return (
     <div className={`section-header theme-${theme}`}>
       <h2 className="section-title">
-        {title} <span className="highlight-orange">{highlight}</span>
+        {title}{" "}
+        {highlight && <span className="highlight-orange">{highlight}</span>}
       </h2>
       {subtitle && <p className="section-subtitle">{subtitle}</p>}
     </div>
